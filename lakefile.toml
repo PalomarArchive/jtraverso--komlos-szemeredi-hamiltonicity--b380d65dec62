@@ -1,0 +1,26 @@
+name = "komlos_szemeredi"
+version = "0.1.0"
+defaultTargets = ["KomlosChallenge", "KomlosSolution"]
+requiresModuleSystem = true
+
+[leanOptions]
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0-rc3"
+
+[[require]]
+name = "random_graph_lib"
+git = "https://github.com/jtraverso/random-graph-lib"
+rev = "86e557526f9746ec1ccd60d50f05def40f2690f7"
+
+[[lean_lib]]
+name = "KomlosChallenge"
+roots = ["KomlosChallenge"]
+
+[[lean_lib]]
+name = "KomlosSolution"
+roots = ["KomlosSolution"]

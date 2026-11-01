@@ -1,0 +1,17 @@
+{
+  "challenge_module": "KomlosChallenge",
+  "solution_module": "KomlosSolution",
+  "theorem_names": [
+    "KomlosSzemerediThreshold.isHamiltonian_of_log_add_loglog_add",
+    "KomlosSzemerediThreshold.not_isHamiltonian_of_log_add_loglog_sub",
+    "KomlosSzemerediThreshold.isHamiltonian_binomialRandom",
+    "KomlosSzemerediThreshold.not_isHamiltonian_binomialRandom"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

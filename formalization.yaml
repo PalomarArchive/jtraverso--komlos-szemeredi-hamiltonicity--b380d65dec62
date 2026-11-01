@@ -1,0 +1,150 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The Hamiltonicity threshold of the random graph G(n, p) (Komlós–Szemerédi)"
+  description: >-
+    A Lean 4 / Mathlib formalization of the sharp Hamiltonicity threshold of the binomial random
+    graph: if ω(n) → ∞, then G(n, (log n + log log n + ω(n))/n) is Hamiltonian with probability
+    tending to 1, and G(n, (log n + log log n − ω(n))/n) is Hamiltonian with probability tending
+    to 0 (Komlós–Szemerédi 1983; Bollobás 1984). The edge probability is clipped to [0, 1]
+    (min 1 above, max 0 below). The statements are given in the finite product model of the
+    registered entry PALOMAR-2026-10-28-000021 (one independent Bernoulli(p) coin per pair of
+    distinct vertices of Fin n) and, as corollaries, for Mathlib's SimpleGraph.binomialRandom with
+    the edge probability projected to [0, 1]. Hamiltonicity is Mathlib's SimpleGraph.IsHamiltonian.
+  authors:
+    - "Juan Pablo Traverso Gianini"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Juan Pablo Traverso Gianini"
+
+classification:
+  arxiv: ["math.CO", "math.PR"]
+  msc2020: ["05C80", "05C45"]
+
+sources:
+  - title: "Limit distribution for the existence of Hamiltonian cycles in a random graph"
+    authors:
+      - "J. Komlós"
+      - "E. Szemerédi"
+    id: "doi:10.1016/0012-365X(83)90021-3"
+    type: "paper"
+    location: "Discrete Mathematics 43 (1983), 55–63"
+    relationship: "formalizes"
+    note: >-
+      The threshold (log n + log log n ± ω(n))/n, both sides. The finer limit distribution
+      (P(Hamiltonian) → exp(−exp(−c)) when ω(n) → c) is not formalized. The formal proof of the
+      upper side is not the authors' one: it follows Krivelevich's booster argument (below).
+    license: "all rights reserved"
+    author_endorsement: "n/a"
+  - title: "The evolution of sparse graphs"
+    authors:
+      - "B. Bollobás"
+    id: "Graph Theory and Combinatorics (Cambridge, 1983), Academic Press, 1984, 35–57"
+    type: "paper"
+    location: "Graph Theory and Combinatorics, Academic Press, 1984, 35–57"
+    relationship: "background"
+    note: "Independent proof of the same threshold; not followed here."
+    license: "all rights reserved"
+    author_endorsement: "n/a"
+  - title: "Long paths and Hamiltonicity in random graphs"
+    authors:
+      - "M. Krivelevich"
+    id: "arXiv:1507.00205"
+    type: "preprint"
+    location: >-
+      arXiv:1507.00205: Hamiltonicity of G(n, p) at the sharp threshold (sparse expander and
+      boosters). Published in Random Graphs, Geometry and Asymptotic Structure, LMS Student Texts 84,
+      Cambridge University Press, 2016.
+    relationship: "adapts"
+    note: >-
+      The upper side follows this argument with changes: every vertex keeps min(deg, D) of its
+      neighbours (D = ⌊log n / 1000⌋) and an independent auxiliary sample G ∩ G(n, 1/4000) supplies
+      the expansion of large sets, instead of a random choice of neighbours; small vertices are far
+      apart and on no cycle of length three or four; a union bound runs over sparse connected
+      expanders and their boosters. The lower side is a second moment argument on vertices of
+      degree one. The formalization is by a different author; the authors of the sources were not
+      involved.
+    license: "all rights reserved"
+    author_endorsement: "not-contacted"
+
+status:
+  scope: >-
+    All four theorems are proved as stated. The limit distribution exp(−exp(−c)) when
+    ω(n) → c, the hitting time version and the random graph process are not formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code (Anthropic)"
+      tool_setup: >-
+        Statements, proof plan and Lean proofs (jtraverso/random-graph-lib,
+        RandomGraphLib/KomlosSzemeredi), built on the library's rotations, boosters, booster closure,
+        coupling and product probability, and on the independence lemma of the registered entry
+        jtraverso/moser-tardos; checked with `lake build`, `#print axioms` and a comparison of the
+        elaborated Challenge and Solution declarations (Lean v4.35.0-rc3, Mathlib
+        c55e6e786f49471c72fbddbec5415808896aec1e).
+      cost:
+        wall_time: "about two days"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: "Natural-language instructions in Spanish, directed by the author."
+  spend_usd: "subscription-based"
+  notes: >-
+    The result was chosen by the human author; the Lean proofs are AI-generated and mechanically
+    verified (no `sorry`, axioms limited to propext, Classical.choice and Quot.sound, identical
+    elaborated types for the Challenge/Solution pair).
+
+fidelity:
+  divergences: >-
+    G(n, p) is a finite product space over the unordered pairs of distinct vertices of Fin n, with
+    probabilities computed by finite sums (pProb), as in PALOMAR-2026-10-28-000021; the
+    binomialRandom corollaries state the same results for Mathlib's measure. In the product-model
+    statements the edge probability is min 1 ((log n + log log n + ω n)/n), resp.
+    max 0 ((log n + log log n − ω n)/n); in the binomialRandom statements it is projected to
+    [0, 1] (Set.projIcc). The clipping can stay active for arbitrarily large n (for instance when
+    ω grows faster than n), so the results are about these clipped probabilities; they coincide
+    with the unclipped ones whenever the expression lies in [0, 1]. log log n is
+    Real.log (Real.log n) with Lean's conventions for the logarithm of 0 and of negative numbers;
+    only large n matter. Hamiltonicity follows Mathlib's convention (the one-vertex graph is
+    Hamiltonian).
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude Opus 5.5 (AI agent in Claude Code, acting for the author)"
+  notes: >-
+    Agent review by Claude Opus 5.5, distinct from the mechanical verification: the agent compared
+    the four statements with the sources, checked that the model and definitions are those of the
+    registered entry PALOMAR-2026-10-28-000021, and confirmed by a local `lake build`,
+    `#print axioms` and a comparison of the fully elaborated Challenge and Solution declarations
+    that the proofs use no `sorry` and only propext, Classical.choice and Quot.sound. The author
+    directed the work. No independent human mathematical review has been performed. The theorems
+    are those of the cited papers; no mathematical novelty is claimed.
+
+alignment:
+  namespace: "KomlosSzemerediThreshold"
+  statements:
+    - source: "Komlós–Szemerédi (1983), Hamiltonicity threshold, upper side"
+      lean: "KomlosSzemerediThreshold.isHamiltonian_of_log_add_loglog_add"
+      module: "KomlosChallenge"
+      status: "proved"
+    - source: "Komlós–Szemerédi (1983), Hamiltonicity threshold, lower side"
+      lean: "KomlosSzemerediThreshold.not_isHamiltonian_of_log_add_loglog_sub"
+      module: "KomlosChallenge"
+      status: "proved"
+    - source: "Komlós–Szemerédi (1983), upper side, for Mathlib's binomialRandom"
+      lean: "KomlosSzemerediThreshold.isHamiltonian_binomialRandom"
+      module: "KomlosChallenge"
+      status: "proved"
+    - source: "Komlós–Szemerédi (1983), lower side, for Mathlib's binomialRandom"
+      lean: "KomlosSzemerediThreshold.not_isHamiltonian_binomialRandom"
+      module: "KomlosChallenge"
+      status: "proved"
+
+acknowledgements: >-
+  Mathlib and the Lean community.
