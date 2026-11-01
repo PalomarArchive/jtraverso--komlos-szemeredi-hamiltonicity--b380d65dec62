@@ -18,6 +18,11 @@ project:
   responsible_maintainers:
     - "Juan Pablo Traverso Gianini"
 
+repository:
+  substantive_formalization:
+    id: "jtraverso/random-graph-lib"
+    revision: "86e557526f9746ec1ccd60d50f05def40f2690f7"
+
 classification:
   arxiv: ["math.CO", "math.PR"]
   msc2020: ["05C80", "05C45"]
